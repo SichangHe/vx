@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14 # Apple Silicon (arm64)
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -23,6 +23,8 @@ jobs:
           CGO_ENABLED: "1"
           GOOS: darwin
           GOARCH: arm64
+          CC: "clang -arch arm64"
+          CXX: "clang++ -arch arm64"
         run: |
           mkdir -p dist
           go build -trimpath \
