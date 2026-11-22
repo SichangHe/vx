@@ -1,0 +1,47 @@
+# Built binaries and release output
+/vx
+vx_darwin_*
+dist/
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+go.work
+go.work.sum
+
+# Decrypted output and databases (PRIVATE DATA)
+decrypted/
+work/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Keys and config (SECRETS)
+keys.json
+*.key
+.chatlog/
+.vx/
+.config/
+chatlog.json
+vx.json
+.env
+.env.*
+
+# Memory dumps and logs
+*.bin
+*.dmp
+*.core
+*.log
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

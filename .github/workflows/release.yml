@@ -1,0 +1,40 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14 # Apple Silicon (arm64)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build darwin/arm64
+        env:
+          CGO_ENABLED: "1"
+          GOOS: darwin
+          GOARCH: arm64
+        run: |
+          mkdir -p dist
+          go build -trimpath \
+            -ldflags "-s -w -X github.com/SichangHe/vx/pkg/version.Version=${GITHUB_REF_NAME}" \
+            -o dist/vx_darwin_arm64 .
+          cp dist/vx_darwin_arm64 dist/vx
+          tar -C dist -czf dist/vx_darwin_arm64.tar.gz vx
+          rm dist/vx
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/vx_darwin_arm64
+            dist/vx_darwin_arm64.tar.gz
