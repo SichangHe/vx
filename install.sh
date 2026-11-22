@@ -26,7 +26,13 @@ err() { printf 'error: %s\n' "$*" >&2; exit 1; }
 info() { printf '%s\n' "$*"; }
 
 [ "$(uname -s)" = "Darwin" ] || err "VX supports macOS only (detected $(uname -s))."
-[ "$(uname -m)" = "arm64" ] || err "VX supports Apple Silicon (arm64) only (detected $(uname -m))."
+if [ "$(uname -m)" = "arm64" ]; then
+  :
+elif [ "$(uname -m)" = "x86_64" ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = "1" ]; then
+  : # Apple Silicon running under a Rosetta (x86_64) shell — the arm64 binary still runs
+else
+  err "VX supports Apple Silicon (arm64) only (detected $(uname -m))."
+fi
 
 command -v curl >/dev/null 2>&1 || err "curl is required but not found."
 
