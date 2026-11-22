@@ -21,7 +21,7 @@ var versionCmd = &cobra.Command{
 		if versionM {
 			fmt.Println(version.GetMore(true))
 		} else {
-			fmt.Printf("chatlog %s\n", version.GetMore(false))
+			fmt.Printf("vx %s\n", version.GetMore(false))
 		}
 	},
 }
