@@ -31,7 +31,7 @@ func NewGlance(pid uint32) *Glance {
 	return &Glance{PID: pid}
 }
 
-// 🧑 "Fix chatlog": collect every scanned region, not just the first, so a dump
+// Collect every scanned region, not just the first, so a dump
 // covers the whole heap the key search looks at.
 func (g *Glance) Read() ([]byte, error) {
 	if g.data != nil {
@@ -156,7 +156,7 @@ func (g *Glance) processMemoryRegion(ctx context.Context, memory []byte, regionS
 	return nil
 }
 
-// 🧑 "Fix chatlog": attach once and dump every region through a single lldb
+// Attach once and dump every region through a single lldb
 // batch command file, then collect the files. One attach avoids the ~15s attach
 // cost per region, and batch execution is reliable where feeding commands to an
 // interactive lldb over stdin silently dropped every read after the first.

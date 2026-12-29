@@ -16,7 +16,7 @@ const (
 	CommandVmmap = "vmmap"
 )
 
-// 🧑 "Fix chatlog": in the app 4.1.x the db key is not in the malloc heap, so
+// In the app 4.1.x the db key is not in the malloc heap, so
 // scan every WRITABLE region the real memory scanners read via the Mach VM API
 // — all malloc zones plus Stack, VM_ALLOCATE and the __DATA/__AUTH segments —
 // and skip only the big GPU surfaces (IOAccelerator/IOSurface), which never

@@ -19,7 +19,7 @@ func init() {
 	rootCmd.AddCommand(dumpmemoryCmd)
 }
 
-// 🧑 "Fix chatlog": stream each region straight to the output file instead of
+// Stream each region straight to the output file instead of
 // buffering the whole ~2.5GB heap in one []byte (that peaked near ~5GB during
 // slice growth and got the process OOM-killed before it ever wrote the file).
 // Also dropped the session.db copy + zip packaging: not needed for a local key
